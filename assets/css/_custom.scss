@@ -1821,3 +1821,109 @@ h1,
 h2 {
   letter-spacing: -0.01em;
 }
+
+// ============================================================
+// 第六轮（2026-12-04）：iOS 级细节——社交图标居中、meta 统一、
+// h1 行距、返回/主页胶囊按钮、X 标志。只追加，不动前面各轮。
+// 手机端：按钮最小 44px 高、可换行不溢出；图标只用 flex 居中，
+// 不改布局尺寸；h1 只放行高，不动字号颜色。
+// ============================================================
+
+// ---------- 社交按钮：图标在 38px 圆形底纹里严格居中 ----------
+// 原来是 inline-block + line-height: 38px，字体图标坐 baseline，
+// 上下总差一点；改成 inline-flex 双向居中，line-height 归 1。
+// 主题 .links a * 的 vertical-align: text-bottom 一并盖掉。
+.home .home-profile .links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.home .home-profile .links a i,
+.home .home-profile .links a svg {
+  line-height: 1;
+  vertical-align: middle;
+}
+
+// X 标志（内联 SVG，Font Awesome 5.13 没有 fa-x-twitter）：
+// 大小与其它品牌图标一致，跟随文字颜色（黑白）。
+.home .home-profile .links a svg.icon-x {
+  width: 1.15em;
+  height: 1.15em;
+  display: block;
+  fill: currentColor;
+}
+
+// 文章分享区里的 X 标志：与分享图标同高。
+.post-info-share svg.icon-x {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  vertical-align: -0.125em;
+}
+
+// ---------- 文章卡片 meta：一行干净信息，统一字号颜色 ----------
+// 模板已去掉作者名，meta 行不再含链接，颜色随正文次要色；
+// 这里只定分隔点间距，不再单设字号（沿用前面“小字统一 14px / 1.6”）。
+.home[posts] .summary .post-meta .post-meta-sep {
+  margin: 0 0.35em;
+}
+
+// ---------- 一级标题行距：1.4 -> 1.55，长标题换行不挤 ----------
+// 文章页标题、卡片标题、正文 # 一级标题统一 1.55；
+// h2/h3 检查后也放开到 1.5（原为主题默认，偏紧），只调行距，
+// 字号颜色不动；目录（TOC）行距按原样不动。
+.page.single .single-title,
+.home[posts] .summary .single-title,
+.page.single .content h1 {
+  line-height: 1.55;
+}
+
+.page.single .content h2,
+.page.single .content h3 {
+  line-height: 1.5;
+}
+
+// ---------- 文章底部：返回 / 主页两个胶囊按钮 ----------
+// 居中并排，可换行；最小 44px 高，手机上好点按、不溢出。
+.post-back-home {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.75rem 0 0.5rem;
+}
+
+.post-back-home .post-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 7rem;
+  padding: 0.6rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  line-height: 1;
+  background-color: rgba(0, 0, 0, 0.05);
+  color: inherit;
+}
+
+.post-back-home .post-nav-btn:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+  color: #007AFF;
+}
+
+.post-back-home .post-nav-btn:active {
+  transform: scale(0.97);
+}
+
+body[theme="dark"] .post-back-home .post-nav-btn {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+body[theme="dark"] .post-back-home .post-nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #0A84FF;
+}

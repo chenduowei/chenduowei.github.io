@@ -1,0 +1,16 @@
+{{- $destination := "" -}}
+{{- with .Url -}}
+    {{- $destination = . | relLangURL -}}
+{{- else -}}
+    {{- $template := .Template | default "%v" -}}
+    {{- with .Prefix -}}
+        {{- $template = . | strings.TrimSuffix "/" | printf "%v/%%v" -}}
+    {{- end -}}
+    {{- $destination = printf (string $template) .Id -}}
+{{- end -}}
+{{- /* 第六轮：Twitter 小鸟换成 X。Font Awesome 5.13 没有 fa-x-twitter，主题自带 simple-icons 里也没有 x.svg，改用内联 SVG 画 X 标志；其它社交图标走原样。 */ -}}
+{{- if eq .Title "Twitter" -}}
+<a href="{{ $destination | safeURL }}" title="X" target="_blank" rel="noopener noreffer me"><svg class="icon-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+{{- else -}}
+{{- dict "Destination" $destination "Rel" "me" | merge . | partial "plugin/link.html" -}}
+{{- end -}}
