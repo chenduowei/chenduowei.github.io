@@ -5,58 +5,8 @@
         <div class="footer-line">
             {{- safeHTML . -}}
         </div>
-        {{- end -}} {{- /* Hugo and LoveIt */ -}} {{- if ne .Site.Params.footer.hugo false -}}
+        {{- end -}} {{- /* Copyright year + Author + License */ -}}
         <div class="footer-line">
-            {{- $hugo := printf `<a href="https://gohugo.io/" target="_blank" rel="noopener noreffer"
-                title="Hugo %v">Hugo</a>` hugo.Version -}} {{- $theme := .Scratch.Get "version" | printf `<a
-                href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt %v"><i
-                    class="far fa-kiss-wink-heart fa-fw"></i> LoveIt</a>` -}} {{- dict "Hugo" $hugo "Theme" $theme | T
-            "poweredBySome" | safeHTML }}
-        </div>
-        {{- end -}}
-
-        <div class="footer-line">
-            <span id="run-time"></span>
-            <script>
-                /* 站点运行时间 */
-                function runtime() {
-                    window.setTimeout(runtime, 1000);
-                    /* 请修改这里的起始时间 */
-                    let startTime = new Date('06/04/2021 00:00:00');
-                    let endTime = new Date();
-                    let usedTime = endTime - startTime;
-                    let days = Math.floor(usedTime / (24 * 3600 * 1000));
-                    let leavel = usedTime % (24 * 3600 * 1000);
-                    let hours = Math.floor(leavel / (3600 * 1000));
-                    let leavel2 = leavel % (3600 * 1000);
-                    let minutes = Math.floor(leavel2 / (60 * 1000));
-                    let leavel3 = leavel2 % (60 * 1000);
-                    let seconds = Math.floor(leavel3 / (1000));
-                    let runbox = document.getElementById('run-time');
-                    runbox.innerHTML = '本站已安全运行 ' +
-                        ((days < 10) ? '0' : '') + days + ' 天 ' +
-                        ((hours < 10) ? '0' : '') + hours + ' 时 ' +
-                        ((minutes < 10) ? '0' : '') + minutes + ' 分 ' +
-                        ((seconds < 10) ? '0' : '') + seconds + ' 秒 ';
-                }
-                runtime();
-            </script>
-            <!-- # 运行时间在这里
-            <span id="timeDate">{{ T "worktime" }}&nbsp;|&nbsp;</span>
-            <script>
-                var now = new Date();
-
-                function createtime() {
-                    var start_time = new Date("09/16/2020 00:00:00");
-                    now.setTime(now.getTime() + 250);
-                    days = (now - start_time) / 1000 / 60 / 60 / 24;
-                    dnum = Math.floor(days);
-                    var worktime = document.getElementById("timeDate").innerHTML.replace(/time/, Math.floor(days));
-                    document.getElementById("timeDate").innerHTML = worktime;
-                }
-                createtime();
-            </script> -->
-
             {{- /* Copyright year */ -}} {{- if ne .Site.Params.footer.copyright false -}}
             <i class="far fa-copyright fa-fw"></i> {{- with .Site.Params.footer.since -}}
             <span itemprop="copyrightYear">
@@ -74,11 +24,14 @@
             <span class="icp-splitter">&nbsp;|&nbsp;</span><br class="icp-br" />
             <span class="icp">{{ . | safeHTML }}</span> {{- end -}}
         </div>
+        {{- /* Hugo and LoveIt */ -}} {{- if ne .Site.Params.footer.hugo false -}}
+        <div class="footer-line footer-powered">
+            {{- $hugoVersion := hugo.Version -}}
+            {{- $themeVersion := .Scratch.Get "version" -}}
+            Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener noreffer" title="Hugo {{ $hugoVersion }}">Hugo {{ $hugoVersion }}</a> &middot; <a href="https://github.com/dillonzq/LoveIt" target="_blank" rel="noopener noreffer" title="LoveIt {{ $themeVersion }}">LoveIt {{ $themeVersion }}</a>
+        </div>
+        {{- end -}}
     </div>
-
-    <!-- 不蒜子Busuanzi站点访问量（PV：页面浏览量，非独立访客） -->
-    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-    <span id="busuanzi_container_site_pv">本站总访问量（PV）<span id="busuanzi_value_site_pv"></span>次</span>
 
     <!-- Live2D Widget（2026-12-04 改轻量）：版本钉死 0.9.2，不再用 @latest；
          浏览器空闲时才加载，不抢首屏；减弱动效时不自动加载，点按钮再显示；
