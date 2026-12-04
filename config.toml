@@ -80,11 +80,11 @@ enableRobotsTXT = true
   [params.page.code]
     maxShownLines = -1
 
-  # 2025 唯一新增：评论区（不加也行，想加了再打开）
+  # 评论区（第六轮删掉：Utterances 不常用，整个关掉，不只藏起来）
   [params.page.comment]
-    enable = true
+    enable = false
     [params.page.comment.utterances]
-      enable = true
+      enable = false
       repo = "chenduowei/chenduowei.github.io"
       issueTerm = "pathname"
       lightTheme = "github-light"
