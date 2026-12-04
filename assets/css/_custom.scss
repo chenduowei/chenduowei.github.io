@@ -1757,6 +1757,7 @@ body[theme="dark"] #reading-progress {
 
   // 第五轮：按压也关掉（只关 transform，焦点描边不动）
   .home[posts] .summary:active,
+  .home[posts] .summary:has(.single-title a:active),
   .archive-item a:active,
   .tag-cloud-tags a:active,
   .menu-item:active,
@@ -1770,12 +1771,19 @@ body[theme="dark"] #reading-progress {
 // 只追加，不动前面五轮的任何规则。
 // 注意：a/button 的 :focus-visible 描边和分页/标签/回顶的 :active
 // scale(0.97) 在更早的轮次里已经有了，这里只补缺的几处，不重复加。
+// 手机端：卡片本身是 article.summary 不是链接，iOS 上 div 的 :active 不触发，
+// 所以用 :has(.single-title a:active)——点标题链接（真链接）时整张卡片跟着缩；
+// 其余目标（归档链接、标签芯片、导航、按钮）本身就是链接或按钮，触屏 :active 正常触发。
+// 缩放只用 transform，不改变布局，不会把旁边元素顶开，也不会引入横向溢出；
+// 页脚两行是块级 div，主题本来就居中，窄屏下自然换行；
+// :focus-visible 只响应键盘焦点，触屏点按不会常驻、不留痕。
 // ============================================================
 
 // ---------- 按压：首页卡片、归档条目、标签芯片、导航链接、按钮 ----------
 // 按下去缩到 0.97，松开回弹。:active 态用 .12s 快过渡按下去，
 // 松开时按第一轮已有的 .35s 过渡回去；悬停上浮效果不受影响。
 .home[posts] .summary:active,
+.home[posts] .summary:has(.single-title a:active),
 .archive-item a:active,
 .tag-cloud-tags a:active,
 .menu-item:active,
