@@ -909,12 +909,8 @@ body[theme="dark"] #back-to-top:hover {
   color: #0A84FF;
 }
 
-body[theme="dark"] body #live2d-toggle {
-  background-color: rgba(44, 44, 46, .85);
-  border-color: rgba(255, 255, 255, .12);
-  color: #c9c9cf;
-}
-
+// （2026-12-04 删：上面这组深色看板娘开关样式是死选择器 body[theme="dark"] body，
+//  同样的规则在“悬浮按钮：深色选择器修正”一节已有一份正确的，这里不再留重复。）
 // ---------- 小屏：卡片内边距收窄，圆角略减 ----------
 @media only screen and (max-width: 680px) {
   .page.single {
@@ -1841,4 +1837,97 @@ body[theme="dark"] #content-404 .error-links a {
   font-weight: 600;
   color: #8e8e93;
   margin: 0 0 .5rem;
+}
+
+// ============================================================
+// 第四轮打磨（2026-12-04）：呼吸感 + 轻动效 + 阅读进度条
+// 原则：只加一节，不动前面三轮的规则；动效全部克制，减弱动效时全部关掉。
+// ============================================================
+
+// ---------- 首页：卡片之间再松一点，标题与摘要之间留气 ----------
+// 原来 margin-bottom 16px，列表一长就显挤；改成 20px，卡片自己会呼吸。
+.home[posts] .summary {
+  margin-bottom: 20px;
+}
+
+.home[posts] .summary .single-title {
+  margin-bottom: 6px;
+}
+
+// ---------- 首页卡片：悬停只抬 2px + 阴影加深一点，不弹不跳 ----------
+@media (hover: hover) {
+  .home[posts] .summary {
+    transition: transform .35s cubic-bezier(0.32, 0.72, 0, 1),
+      box-shadow .35s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .home[posts] .summary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .05), 0 12px 32px rgba(0, 0, 0, .08);
+  }
+
+  body[theme="dark"] .home[posts] .summary:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .4), 0 12px 32px rgba(0, 0, 0, .5);
+  }
+}
+
+// ---------- 文章页：段落之间再松一点，长文不压人 ----------
+.page.single .content p {
+  margin-bottom: 1.15em;
+}
+
+.page.single .content h2,
+.page.single .content h3 {
+  margin-top: 1.6em;
+}
+
+// ---------- 阅读进度条：顶栏下 2px 系统蓝细线，只在文章页出现 ----------
+// 元素与滚动逻辑在 layouts/posts/single.html，样式放这里统一管理。
+#reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background-color: #007AFF;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+body[theme="dark"] #reading-progress {
+  background-color: #0A84FF;
+}
+
+// ---------- 减弱动效：所有过渡与悬停抬升全部关掉，进度条改瞬时 ----------
+// 注意：html 已有 scroll-behavior: smooth，这里一并关掉。
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  a,
+  button,
+  .menu-item,
+  .summary,
+  .home[posts] .summary,
+  .pagination a,
+  #back-to-top,
+  .pagefind-ui__search-input,
+  .post-tags a,
+  body,
+  #header-desktop,
+  .page.single,
+  #comments,
+  .archive,
+  #toc-auto,
+  #toc-static,
+  #post-footer .post-nav a,
+  .categories-card .card-item,
+  footer .footer-container {
+    transition: none !important;
+  }
+
+  .home[posts] .summary:hover {
+    transform: none;
+  }
 }

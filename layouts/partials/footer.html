@@ -20,7 +20,7 @@
             <script>
                 /* 站点运行时间 */
                 function runtime() {
-                    window.setTimeout("runtime()", 1000);
+                    window.setTimeout(runtime, 1000);
                     /* 请修改这里的起始时间 */
                     let startTime = new Date('06/04/2021 00:00:00');
                     let endTime = new Date();
@@ -80,7 +80,9 @@
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
     <span id="busuanzi_container_site_pv">本站总访问量（PV）<span id="busuanzi_value_site_pv"></span>次</span>
 
-    <!-- Live2D Widget：小屏默认不加载，可点右下角按钮关闭并记住选择 -->
+    <!-- Live2D Widget（2026-12-04 改轻量）：版本钉死 0.9.2，不再用 @latest；
+         浏览器空闲时才加载，不抢首屏；减弱动效时不自动加载，点按钮再显示；
+         小屏默认不加载，可点右下角按钮关闭并记住选择 -->
     <style>
         #live2d-toggle {
             position: fixed; right: 12px; bottom: 12px; z-index: 9999;
@@ -95,19 +97,33 @@
         (function () {
             if (localStorage.getItem('live2d-hidden') === '1') return;
             if (window.innerWidth <= 768) return;
-            var s = document.createElement('script');
-            s.src = 'https://fastly.jsdelivr.net/gh/stevenjoezhang/live2d-widget@latest/autoload.js';
-            document.body.appendChild(s);
+            var loaded = false;
+            function loadLive2d() {
+                if (loaded) return;
+                loaded = true;
+                var s = document.createElement('script');
+                s.src = 'https://fastly.jsdelivr.net/gh/stevenjoezhang/live2d-widget@0.9.2/autoload.js';
+                document.body.appendChild(s);
+            }
+            var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             var btn = document.createElement('button');
             btn.id = 'live2d-toggle';
-            btn.textContent = '隐藏看板娘';
+            btn.textContent = reduced ? '显示看板娘' : '隐藏看板娘';
             btn.onclick = function () {
+                if (reduced && !loaded) { loadLive2d(); btn.textContent = '隐藏看板娘'; return; }
                 localStorage.setItem('live2d-hidden', '1');
                 var w = document.querySelector('#live2d-widget, #live2dcanvas');
                 if (w) w.style.display = 'none';
                 btn.remove();
             };
             document.body.appendChild(btn);
+            if (reduced) return;
+            // 空闲时再加载：首屏先行，看板娘随后到
+            if ('requestIdleCallback' in window) {
+                requestIdleCallback(function () { setTimeout(loadLive2d, 500); }, { timeout: 3000 });
+            } else {
+                window.addEventListener('load', function () { setTimeout(loadLive2d, 2000); });
+            }
         })();
     </script>
 

@@ -18,6 +18,9 @@
         </div>
     {{- end -}}
 
+    {{- /* 阅读进度条（2026-12-04）：顶栏下 2px 细线，样式在 assets/css/_custom.scss；减弱动效时不做平滑，只按滚动位置更新宽度 */ -}}
+    <div id="reading-progress" aria-hidden="true"></div>
+
     {{- /* data-pagefind-body：只让正文进搜索索引，见 layouts/partials/header.html / footer.html 的 ignore */ -}}
     <article class="page single" data-pagefind-body>
         {{- /* Title */ -}}
@@ -103,4 +106,25 @@
             {{- partial "comment.html" . -}}
         </div>
     </article>
+
+    <script>
+        (function () {
+            var bar = document.getElementById('reading-progress');
+            var article = document.querySelector('article.page.single');
+            if (!bar || !article) return;
+            var ticking = false;
+            function update() {
+                ticking = false;
+                var rect = article.getBoundingClientRect();
+                var total = article.offsetHeight - window.innerHeight;
+                var done = total > 0 ? Math.min(Math.max(-rect.top / total, 0), 1) : 1;
+                bar.style.width = (done * 100) + '%';
+            }
+            window.addEventListener('scroll', function () {
+                if (!ticking) { ticking = true; requestAnimationFrame(update); }
+            }, { passive: true });
+            window.addEventListener('resize', update);
+            update();
+        })();
+    </script>
 {{- end -}}
