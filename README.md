@@ -1,70 +1,75 @@
 # 陈多伟的个人博客 · Duowei Chen Blog
 
-基于 **Hugo** + **GitHub Actions** + **GitHub Pages** 构建的个人博客，用来记录生活、思考、行业经验，以及我在不同阶段的成长。
+[![Deploy Hugo site to Pages](https://github.com/chenduowei/chenduowei.github.io/actions/workflows/hugo.yml/badge.svg)](https://github.com/chenduowei/chenduowei.github.io/actions/workflows/hugo.yml)
+
+基于 **Hugo** + **GitHub Actions** + **GitHub Pages** 的个人博客，记录生活、思考、投标工作和 AI 实践。写于 2021 年，2025 年底重新拾起，至今 38 篇文章。
 
 在线访问 👉 [https://chenduowei.github.io/](https://chenduowei.github.io/)
 
 ---
 
-## ✨ 项目简介
+## ✨ 这个博客是什么
 
-这是我从大学时代保留下来的个人博客，经过重构与优化，目前采用了**单仓库 + GitHub Actions 云端自动化部署**的现代极简架构。
+一个单仓库、云端自动部署的极简博客：本地只写 Markdown，推送后 GitHub Actions 自动编译、上线，不用在本地生成静态文件。
 
-博客特点：
-
-- **极速构建**：使用 **Hugo** 静态引擎，秒级渲染页面
-- **现代美观**：基于 **LoveIt** 主题，iOS 风格自定义界面（圆角卡片、磨砂顶栏、系统蓝、深色分层），干净、响应式、支持深色模式切换
-- **自动化部署**：源码推送即自动编译构建，无需本地生成静态文件
-- **功能完备**：支持全文搜索（Pagefind，中文分词）、代码高亮、文章归档与标签体系
-- **独立可控**：数据完全由 Markdown 掌控，轻量且适合长期写作
+- **快**：Hugo 静态生成，首页 27KB 左右，打开半秒上下
+- **好看**：LoveIt 主题 + iOS 风格自定义（圆角卡片、磨砂顶栏、系统蓝、深浅色切换），干净、响应式
+- **好用**：全文搜索（Pagefind，中文可用）、代码高亮、归档与标签、文章页阅读进度条、评论区（Utterances）
+- **可控**：内容全是 Markdown，图片已压缩（15MB → 5.7MB），数据在自己手里，适合长期写
 
 ---
 
 ## 🛠 技术栈
 
-- **Hugo 0.168 extended**：Go 语言实现的超高性能静态网站生成器（必须用 extended 版，主题需要编译 SCSS；0.123 等旧版构建会失败）
-- **Pagefind 1.6.0**：构建时生成搜索索引的静态搜索工具（已替代旧 Lunr 搜索）
-- **GitHub Actions**：云端 CI/CD 自动化构建与部署
-- **GitHub Pages**：静态站点托管
-- **LoveIt Theme**：优雅、极简、功能丰富的 Hugo 主题（vendored 在 `themes/`，项目覆盖在 `layouts/`，全部 UI 自定义收敛在 `assets/css/_custom.scss`，删该文件即回滚到主题默认样式）
-- **Markdown**：纯文本写作
+- **Hugo 0.168 extended**：必须用 extended 版，主题要编译 SCSS；0.123 等旧版构建会失败（模板用了 0.168 才有的写法）
+- **LoveIt 0.2.10**：主题 vendored 在 `themes/`（非 submodule），项目覆盖在 `layouts/`，全部 UI 自定义收敛在 `assets/css/_custom.scss`，删该文件即回滚到主题默认样式
+- **Pagefind 1.6.0**：构建时生成搜索索引（已替代旧 Lunr 搜索），只索引文章正文
+- **GitHub Actions + GitHub Pages**：推送即构建、部署
 
 ---
 
-## 🚀 本地开发与预览
-
-如果你需要在本地编写文章或预览效果：
+## 🚀 本地预览
 
 ```powershell
 # 1. 克隆项目
 git clone https://github.com/chenduowei/chenduowei.github.io.git
 cd chenduowei.github.io
 
-# 2. 安装 Hugo 0.168.0 extended 版（Windows 包）：
+# 2. 安装 Hugo 0.168.0 extended 版（Windows 包）
 # https://github.com/gohugoio/hugo/releases/download/v0.168.0/hugo_extended_0.168.0_windows-amd64.zip
-# 注意：不要用 0.123.8 等旧版，模板用了 0.168 才有的写法，旧版会报 can't evaluate field Sites
 
 # 3. 本地实时预览（包含草稿）
 hugo server -D
 ```
 
-访问本地地址：`http://localhost:1313`
+访问 `http://localhost:1313`。
 
-注意：本地 `hugo server` 下没有 Pagefind 索引，搜索框不会出现；搜索功能需完整构建后才可用（`hugo --minify` 后运行 `npx -y pagefind@1.6.0 --site public`）。
+注意：本地 `hugo server` 下没有 Pagefind 索引，搜索框不会出现；搜索需完整构建后才可用（`hugo --minify` 后运行 `npx -y pagefind@1.6.0 --site public`）。
 
 ---
 
-## 📦 部署架构与发布流程
+## ✍️ 写一篇新文章
 
-本项目采用了 **GitHub Actions 云端自动化构建** 的最佳实践，彻底去除了本地手动编译及 `public/` 提交的繁琐步骤。
+在 `content/posts/` 下新建一个文件，编号接着上一篇走，标题就是文件名：
 
 ```text
-[本地编写 Markdown] ──(git push)──> [GitHub 源码仓库] ──(Actions 云端编译)──> [GitHub Pages 上线]
+content/posts/39.文章标题.md
 ```
 
-### 极简发布三步法
+Frontmatter 按老文章的样子写，`draft` 改成 `false` 才会发布：
 
-写完文章（确保 `draft: false`）后，在终端运行以下三行命令即可：
+```yaml
+---
+title: "文章标题"
+date: 2026-12-04T12:00:00+08:00
+draft: false
+description: "一句话说清这篇写了什么，会用在分享卡片上"
+tags: ["随笔"]
+categories: ["生活随笔"]
+---
+```
+
+正文开头用 `<!--more-->` 断开摘要。写完推送即发布：
 
 ```powershell
 git add .
@@ -72,37 +77,47 @@ git commit -m "feat: 发布新文章"
 git push
 ```
 
-云端 Actions 会自动完成编译并更新博客，流程是：`hugo --minify` 构建 → `pagefind` 生成搜索索引 → 部署到 Pages。
+云端会自动跑：`hugo --minify` 构建 → `pagefind` 生成搜索索引 → 部署到 Pages。
 
 ---
 
-## 🧭 项目目录结构
+## 📦 部署流程
 
 ```text
-.
-├── content/          # 博客文章与页面源码（Markdown）
-│   ├── posts/        # 文章主目录
-│   └── images/       # 文章图片（已压缩，36MB → 15MB，文件名与 URL 不变）
-├── layouts/          # 项目覆盖（header / footer / taxonomy 等，优先于主题）
-├── assets/
-│   └── css/
-│       └── _custom.scss  # 全部 UI 自定义（iOS 风格），不动主题源码
-├── config.toml       # Hugo 全局配置文件
-├── themes/           # LoveIt 主题目录（vendored，非 submodule）
-├── static/           # 静态资源（图片、favicon 等）
-├── .github/          # GitHub Actions 自动化部署工作流配置
-└── .gitignore        # Git 忽略配置（包含 public/ 等编译目录）
+[本地写 Markdown] ──(git push)──> [GitHub 源码仓库] ──(Actions 云端编译)──> [GitHub Pages 上线]
 ```
 
 ---
 
-## 🌱 项目收获
+## 🧭 目录结构
 
-通过长期维护这个博客，我建立了：
+```text
+.
+├── content/
+│   ├── posts/        # 文章（Markdown，38 篇）
+│   ├── about/        # 关于页
+│   └── images/       # 文章图片（已压缩，15MB → 5.7MB）
+├── layouts/          # 项目覆盖（header / footer / 文章页 / 404 等，优先于主题）
+├── assets/
+│   ├── css/_custom.scss  # 全部 UI 自定义（iOS 风格，四轮打磨），不动主题源码
+│   └── images/avatar.png
+├── config.toml       # Hugo 全局配置
+├── themes/           # LoveIt 主题（vendored，非 submodule）
+├── static/           # 静态资源（favicon、og-cover 等）
+├── .github/workflows/hugo.yml  # 部署工作流
+└── .gitignore        # 忽略 public/ 等编译产物
+```
 
-- 一套完全自动化、无痛感的写作与发布流程
-- 对 Hugo 架构与 GitHub CI/CD 自动化构建的深入理解
-- 一个长期独立属于自己、不受平台限制的思考与文字空间
+---
+
+## 🌱 最近打磨（2026-12-04）
+
+- 看板娘 Live2D 钉死 0.9.2、空闲时加载，减弱动效时点按钮再显示
+- 文章页加阅读进度条，首页卡片间距放宽、悬停只抬 2px
+- 关于页加“2026 年，我在做的事”，删掉失效的网易云音乐链接
+- Dependabot 提醒全部清零（Open 0）
+
+更早的优化见提交记录：分享卡片、手机端溢出、评论区、搜索索引、图片压缩都在 2026-11-20 那轮做完了。
 
 ---
 
