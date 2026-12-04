@@ -135,10 +135,6 @@ body[theme="dark"] #header-desktop .header-wrapper .menu a.menu-item.active {
   color: #1d1d1f;
 }
 
-.pagefind-ui__search-input::placeholder {
-  color: #8e8e93;
-}
-
 .pagefind-ui__search-input:focus {
   outline: none;
   box-shadow: 0 0 0 2px rgba(0, 122, 255, .3);
@@ -189,7 +185,6 @@ body[theme="dark"] .pagefind-ui {
   background-color: #fff;
   border-radius: 16px;
   border: 1px solid rgba(0, 0, 0, .06);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, .12);
 }
 
 #pagefind-search-mobile .pagefind-ui__drawer {
@@ -203,13 +198,11 @@ body[theme="dark"] .pagefind-ui {
   background-color: #fff;
   border-radius: 16px;
   border: 1px solid rgba(0, 0, 0, .06);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, .12);
 }
 
 body[theme="dark"] #pagefind-search-desktop .pagefind-ui__drawer,
 body[theme="dark"] #pagefind-search-mobile .pagefind-ui__drawer {
   background-color: #2c2c2e;
-  border-color: rgba(255, 255, 255, .12);
 }
 
 .pagefind-ui__result {
@@ -262,10 +255,6 @@ body[theme="dark"] .pagefind-ui__result-title a:hover {
   font-weight: 700;
 }
 
-.home .home-profile .home-subtitle {
-  color: #8e8e93;
-}
-
 .home .home-profile .links a {
   display: inline-block;
   width: 38px;
@@ -297,12 +286,10 @@ body[theme="dark"] .home .home-profile .links a:hover {
   border: 1px solid rgba(60, 60, 67, 0.12);
   border-radius: 16px;
   padding: 20px 22px;
-  margin-bottom: 16px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .04);
 }
 
 .home[posts] .summary .single-title {
-  font-size: 1.3rem;
   font-weight: 700;
 }
 
@@ -310,14 +297,8 @@ body[theme="dark"] .home .home-profile .links a:hover {
   color: #007AFF;
 }
 
-.home[posts] .summary .post-meta {
-  color: #8e8e93;
-  font-size: .85rem;
-}
-
 .home[posts] .summary .content {
   color: #3a3a3c;
-  line-height: 1.7;
 }
 
 .home[posts] .summary .featured-image-preview {
@@ -354,8 +335,6 @@ body[theme="dark"] .home .home-profile .links a:hover {
 }
 
 .home[posts] .summary .post-footer .post-tags a {
-  font-size: .8rem;
-  color: #666;
   background-color: #f2f2f7;
   border-radius: 999px;
   padding: 4px 10px;
@@ -412,12 +391,7 @@ body[theme="dark"] .home[posts] .summary .post-footer .post-tags a:hover {
 }
 
 .page.single .single-title {
-  font-size: 1.8rem;
   font-weight: 700;
-}
-
-.page.single .post-meta {
-  color: #8e8e93;
 }
 
 .page.single .content p {
@@ -463,10 +437,6 @@ body[theme="dark"] .page.single .content a:hover {
 .page.single .content img {
   border-radius: 12px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, .08);
-}
-
-.page.single .content figure .image-caption {
-  color: #8e8e93;
 }
 
 // 引用块：细蓝条 + 浅灰底 + 右侧圆角（不再用粗青条 + 青色底）
@@ -610,7 +580,6 @@ body[theme="dark"] .page.single .content {
   border-left: none;
   border-radius: 16px;
   border: 1px solid rgba(0, 0, 0, .06);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, .1);
   padding: 16px;
 }
 
@@ -630,16 +599,11 @@ body[theme="dark"] .page.single .content {
 }
 
 #toc-static {
-  background-color: #fff;
-  border-radius: 16px;
-  border: 1px solid rgba(0, 0, 0, .06);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .04);
   padding: 16px 20px;
 }
 
 body[theme="dark"] #toc-auto {
   background-color: rgba(44, 44, 46, .85);
-  border-color: rgba(255, 255, 255, .12);
 }
 
 body[theme="dark"] #toc-auto a {
@@ -650,12 +614,6 @@ body[theme="dark"] #toc-auto a:hover,
 body[theme="dark"] #toc-auto .active > a,
 body[theme="dark"] #toc-auto a.active {
   color: #0A84FF;
-}
-
-body[theme="dark"] #toc-static {
-  background-color: #2c2c2e;
-  border-color: rgba(255, 255, 255, .06);
-  box-shadow: none;
 }
 
 // ---------- 文末：标签 pill + 上下篇卡片 ----------
@@ -669,8 +627,6 @@ body[theme="dark"] #toc-static {
 }
 
 #post-footer .post-tags a {
-  font-size: .8rem;
-  color: #666;
   background-color: #f2f2f7;
   border-radius: 999px;
   padding: 4px 10px;
@@ -681,11 +637,6 @@ body[theme="dark"] #toc-static {
 #post-footer .post-tags a:hover {
   color: #007AFF;
   background-color: rgba(0, 122, 255, .1);
-}
-
-#post-footer .post-info {
-  color: #8e8e93;
-  font-size: .85rem;
 }
 
 #post-footer .post-nav {
@@ -752,7 +703,6 @@ body[theme="dark"] #comments {
   background-color: #fff;
   border: 1px solid rgba(60, 60, 67, 0.12);
   border-radius: 16px;
-  padding: 20px 22px;
   box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .04);
 }
 
@@ -775,7 +725,6 @@ body[theme="dark"] #comments {
 
 .categories-card .card-item {
   border-radius: 16px;
-  border: none;
   box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .04);
 }
 
@@ -785,39 +734,11 @@ body[theme="dark"] .archive {
   border: 1px solid rgba(84, 84, 88, 0.65);
 }
 
-body[theme="dark"] .archive-item {
-  border-bottom-color: rgba(255, 255, 255, .08);
-}
-
-body[theme="dark"] .categories-card .card-item {
-  box-shadow: none;
-  border: 1px solid rgba(255, 255, 255, .06);
-}
-
 // ---------- 分页：胶囊按钮（去掉旧式下划线条） ----------
 .pagination li a {
   display: inline-block;
-  padding: 8px 16px;
   border-radius: 999px;
-  background-color: #fff;
-  border: 1px solid rgba(0, 0, 0, .06);
-  color: #666;
-  font-size: .85rem;
   font-weight: 600;
-  letter-spacing: 0;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
-}
-
-.pagination li a:hover {
-  color: #007AFF;
-  border-color: rgba(0, 122, 255, .3);
-}
-
-.pagination li.active a,
-.pagination a.active {
-  background-color: #007AFF;
-  color: #fff;
-  border-color: transparent;
 }
 
 .pagination li::before,
@@ -825,38 +746,10 @@ body[theme="dark"] .categories-card .card-item {
   display: none;
 }
 
-body[theme="dark"] .pagination li a {
-  background-color: #2c2c2e;
-  border-color: rgba(255, 255, 255, .1);
-  color: #c9c9cf;
-  box-shadow: none;
-}
-
-body[theme="dark"] .pagination li a:hover {
-  color: #0A84FF;
-  border-color: rgba(10, 132, 255, .4);
-}
-
-body[theme="dark"] .pagination li.active a,
-body[theme="dark"] .pagination a.active {
-  background-color: #0A84FF;
-  color: #fff;
-}
-
 // ---------- 页脚：更安静的收尾 ----------
 footer {
   height: auto;
   padding: 2rem 0 2.5rem;
-}
-
-footer .footer-container {
-  color: #8e8e93;
-  font-size: .82rem;
-  line-height: 1.8;
-}
-
-footer .footer-container a {
-  color: #8e8e93;
 }
 
 footer .footer-container a:hover {
@@ -879,7 +772,6 @@ footer .footer-container a:hover {
   background-color: rgba(255, 255, 255, .85);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
 }
 
 #back-to-top:hover {
@@ -896,7 +788,6 @@ body #live2d-toggle {
   background-color: rgba(255, 255, 255, .85);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
   color: #666;
 }
 
@@ -915,16 +806,11 @@ body[theme="dark"] #back-to-top:hover {
 @media only screen and (max-width: 680px) {
   .page.single {
     padding: 20px;
-    border-radius: 16px;
     margin-top: calc(3.5rem + 8px);
   }
 
   .home[posts] .summary {
     padding: 16px 18px;
-  }
-
-  #comments {
-    padding: 16px;
   }
 }
 
@@ -940,19 +826,8 @@ body {
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
 
-// ---------- 次要文字统一：浅 #6C6C70 / 深 #98989F（投标工作台 muted） ----------
-.home[posts] .summary .post-meta,
-.page.single .post-meta,
-.home .home-profile .home-subtitle,
-#post-footer .post-info,
-.page.single .content figure .image-caption,
-footer .footer-container,
-footer .footer-container a,
-.archive-item-date,
-.tag-cloud-tags a sup {
-  color: #6C6C70;
-}
-
+// ---------- 次要文字统一：深色 #98989F（投标工作台 muted；浅色一节已删，
+//   9 个选择器全被第三轮“灰色加深”#55555A 覆盖，留着只是死代码） ----------
 body[theme="dark"] .home[posts] .summary .post-meta,
 body[theme="dark"] .page.single .post-meta,
 body[theme="dark"] .home .home-profile .home-subtitle,
@@ -1010,12 +885,6 @@ footer .footer-container {
 #pagefind-search-mobile .pagefind-ui__search-input:focus {
   background-color: #fff;
   box-shadow: 0 0 0 2px #007AFF;
-}
-
-#pagefind-search-desktop .pagefind-ui__search-clear,
-#pagefind-search-mobile .pagefind-ui__search-clear {
-  color: #6C6C70;
-  font-size: 13px;
 }
 
 body[theme="dark"] #pagefind-search-desktop .pagefind-ui__search-input,
@@ -1096,7 +965,6 @@ body[theme="dark"] #pagefind-search-mobile .pagefind-ui__drawer {
 // 摘要最多两行，Pagefind 的多段碎片不再把卡片撑高
 #pagefind-search-desktop .pagefind-ui__result-excerpt,
 #pagefind-search-mobile .pagefind-ui__result-excerpt {
-  color: #6C6C70;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   line-clamp: 2;
@@ -1116,13 +984,7 @@ body[theme="dark"] #pagefind-search-mobile .pagefind-ui__drawer {
 // 子结果（站内小节）：弱化显示
 #pagefind-search-desktop .pagefind-ui__result-nested,
 #pagefind-search-mobile .pagefind-ui__result-nested {
-  font-size: 13px;
   margin-top: 6px;
-}
-
-#pagefind-search-desktop .pagefind-ui__result-nested a,
-#pagefind-search-mobile .pagefind-ui__result-nested a {
-  color: #6C6C70;
 }
 
 #pagefind-search-desktop .pagefind-ui__result-nested a:hover,
@@ -1133,7 +995,6 @@ body[theme="dark"] #pagefind-search-mobile .pagefind-ui__drawer {
 // 计数行：不再是粗体大字
 #pagefind-search-desktop .pagefind-ui__message,
 #pagefind-search-mobile .pagefind-ui__message {
-  color: #6C6C70;
   font-size: 14px;
   font-weight: 600;
   padding: 12px 16px 8px;
@@ -1176,8 +1037,6 @@ body[theme="dark"] #pagefind-search-mobile .pagefind-ui__drawer {
 // 空结果提示（JS 在无结果时追加）
 .pagefind-empty-hint {
   padding: 2px 16px 16px;
-  font-size: 13px;
-  color: #6C6C70;
   line-height: 1.6;
 }
 
@@ -1339,10 +1198,6 @@ body:has(#pagefind-search-desktop:focus-within) #toc-auto {
 }
 
 // ---------- 归档页：顶部与顶栏拉开间隙、标题左对齐、分隔线与日期对比度 ----------
-.page.archive {
-  margin: 16px auto 0;
-}
-
 .archive .single-title {
   text-align: left;
 }
@@ -1696,12 +1551,6 @@ body[theme="dark"] .home-avatar img {
 // 修正（第二轮）：用 margin-top 而不是上内边距来避顶栏——上内边距只能把标题推下去，
 // 卡片自己的上圆角/阴影还是压在顶栏底下。现在卡片整体落在顶栏下方。
 // 归档/标签/分类卡同理（内容区 .archive 与容器 .page.archive 是同一个元素）。
-.page.single {
-  padding: 32px 36px;
-  box-sizing: border-box;
-  margin-top: calc(3.5rem + 16px);
-}
-
 .page.archive {
   margin: calc(3.5rem + 12px) auto 0;
   // .archive 和 .page 是同一个元素；主题的 [header-desktop] .page 权重 (0,2,0) 会压掉
@@ -1711,17 +1560,7 @@ body[theme="dark"] .home-avatar img {
   box-sizing: border-box;
 }
 
-.archive {
-  padding: 20px 22px;
-  box-sizing: border-box;
-}
-
 @media only screen and (max-width: 680px) {
-  .page.single {
-    padding: 20px;
-    margin-top: calc(3.5rem + 8px);
-  }
-
   .page.archive {
     margin-top: calc(3.5rem + 8px);
   }
