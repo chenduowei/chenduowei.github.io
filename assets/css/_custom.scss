@@ -37,7 +37,6 @@ body,
 #toc-auto,
 #toc-static,
 #post-footer .post-nav a,
-.categories-card .card-item,
 footer .footer-container {
   transition: color .25s cubic-bezier(0.22, 1, 0.36, 1),
     background-color .35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -723,10 +722,6 @@ body[theme="dark"] #comments {
   color: #007AFF;
 }
 
-.categories-card .card-item {
-  border-radius: 16px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .04);
-}
 
 body[theme="dark"] .archive {
   background-color: #1C1C1E;
@@ -1524,15 +1519,6 @@ body[theme="dark"] #menu-mobile {
   background-color: rgba(28, 28, 30, 0.95);
 }
 
-// ---------- 分类卡片补边框，与其他卡片一致 ----------
-.categories-card .card-item {
-  border: 1px solid rgba(60, 60, 67, 0.12);
-}
-
-body[theme="dark"] .categories-card .card-item {
-  border: 1px solid rgba(84, 84, 88, 0.65);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.30);
-}
 
 // ---------- 首页头像加白圈 + 柔和投影 ----------
 .home-avatar img {
@@ -1761,7 +1747,6 @@ body[theme="dark"] #reading-progress {
   #toc-auto,
   #toc-static,
   #post-footer .post-nav a,
-  .categories-card .card-item,
   footer .footer-container {
     transition: none !important;
   }
