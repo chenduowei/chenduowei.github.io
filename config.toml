@@ -12,6 +12,10 @@ enableRobotsTXT = true
 [Permalinks]
   posts = ":slugorfilename"
 
+# 只保留 tags 一个分类法：categories 已删，文章不再有分类，/categories/ 不再生成
+[taxonomies]
+  tag = "tags"
+
 [menu]
     [[menu.main]]
     identifier = "home"
@@ -29,15 +33,10 @@ enableRobotsTXT = true
     url = "/tags/"
     weight = 3
   [[menu.main]]
-    identifier = "categories"
-    name = "分类"
-    url = "/categories/"
-    weight = 4
-  [[menu.main]]
     identifier = "about"
     name = "关于"
     url = "/about/"
-    weight = 5
+    weight = 4
 
 [params]
 
