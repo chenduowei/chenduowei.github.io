@@ -121,6 +121,14 @@ git push
 
 ---
 
+## 📜 许可
+
+- **文章内容**：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)（见 `LICENSE`），转载请注明出处、非商业使用、相同方式共享
+- **网站代码**（`layouts/`、`assets/`、`config.toml` 等）：[MIT](LICENSE-CODE)
+- LoveIt 主题自带 MIT 许可（见 `themes/LoveIt/LICENSE`）
+
+---
+
 ## 📬 联系方式
 
 - **GitHub**：[https://github.com/chenduowei](https://github.com/chenduowei)
