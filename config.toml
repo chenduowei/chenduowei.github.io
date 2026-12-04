@@ -55,6 +55,7 @@ enableRobotsTXT = true
 
   # 页脚版权说明：原创文章转载请注明出处
   [params.footer]
+    since = 2021
     license = "原创文章采用 CC BY-NC-SA 4.0，转载请注明出处"
 
   [params.header.title]
