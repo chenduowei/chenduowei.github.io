@@ -1928,3 +1928,109 @@ body[theme="dark"] .post-back-home .post-nav-btn:hover {
   background-color: rgba(255, 255, 255, 0.12);
   color: #0A84FF;
 }
+
+// ============================================================
+// 第七轮打磨（2026-12-05）：X 图标光学对齐、导航与搜索居中、
+// 目录卡片、看板娘重开、页脚访问量字体、手机端归档截断
+// ============================================================
+
+// ---------- 导航：悬停 pill 严格包住文字 ----------
+// 原因：主题 #header-desktop 行高是 3.5rem，菜单链接本身没有 padding、
+// 继承了 3.5rem 行高，悬停底色是一条通顶通底的色带，文字基线偏下，
+// 看起来底框与文字没对齐。改成 inline-flex + 行高 1 + 内边距，
+// pill 只包文字、上下居中。只动桌面导航，手机端下拉菜单不动。
+#header-desktop .header-wrapper .menu a.menu-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: .5rem .75rem;
+  vertical-align: middle;
+}
+
+// ---------- 文章底部返回 / 主页按钮：改小、主页加房子图标 ----------
+// 第六轮 min-height 44px / padding .6rem 1.5rem / 字号 .95rem 略大，
+// 这里用同选择器覆盖收小；图标样式见下（模板里主页按钮加了内联 SVG）。
+.post-back-home .post-nav-btn {
+  min-height: 40px;
+  min-width: 6rem;
+  padding: .5rem 1.25rem;
+  font-size: .9rem;
+  gap: .35rem;
+}
+
+.post-back-home .post-nav-btn svg.post-nav-icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+// ---------- 搜索框放大镜：严格垂直居中 ----------
+// 原因：Pagefind 默认按 64px×0.8=51.2px 高的输入框定位放大镜
+// （.pagefind-ui__form:before，top: 23px×0.8=18.4px），
+// 而本站输入框只有 36px 高，放大镜实际偏下约 7.6px。
+// 改成 top: 50% + translateY(-50%)，与输入框高度解耦；
+// 左右：放大镜放在左侧留白区正中（padding-left 43.2px，图标 14.4px，居中约 14px）。
+// 用容器 id 限定，提高优先级盖过 Pagefind 自带样式。
+#pagefind-search-desktop .pagefind-ui__form:before,
+#pagefind-search-mobile .pagefind-ui__form:before {
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+}
+
+// 顺手：清空按钮（×）默认高 58px×0.8=46.4px，比 36px 输入框还高，
+// 会上下溢出，同样改成垂直居中并收高到 28px。
+#pagefind-search-desktop .pagefind-ui__search-clear,
+#pagefind-search-mobile .pagefind-ui__search-clear {
+  top: 50%;
+  transform: translateY(-50%);
+  height: 28px;
+}
+
+// ---------- 搜索框文字：统一左对齐 ----------
+// 原因：手机端菜单 text-align: center 会被输入框继承，
+// 占位文字「搜索文章」在手机上居中、电脑上左对齐。直接定死左对齐。
+.pagefind-ui__search-input {
+  text-align: left;
+}
+
+// ---------- 目录卡片：宽度随内容自适应 ----------
+// 原因：主题 #toc-auto 宽写死 $MAX_LENGTH（12000px），
+// 只靠 JS 算出的 max-width（左 margin 宽）兜底，
+// 右边正好顶到视口右沿，看起来总拉到最右。
+// 改成 width: fit-content，卡片只按最长一条目录项收窄，
+// JS 的 max-width（内联样式）仍是上限，不会超出视口。
+#toc-auto {
+  width: fit-content;
+}
+
+// ---------- 页脚访问量：字体与上面两行统一 ----------
+// 原因：不蒜子那行在 .footer-container 外面，吃不到主题的 .875rem，
+// 用的是正文字号，比上面两行大。定成与上面两行一致。
+footer #busuanzi_container_site_pv {
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+
+// ---------- 手机端归档列表：标题截断，日期不换行 ----------
+// 原因：.archive-item-date 只写了 width: 4em，flex-shrink 默认 1，
+// 标题一长日期会被挤到 4em 以下、折成两行；
+// 标题链接 min-width: 10% 也可能顶住不缩。
+// 只改手机端（≤768px），桌面端行为不变。
+@media only screen and (max-width: 768px) {
+  .archive-item-link {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .archive-item-date {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+  }
+}
