@@ -1848,10 +1848,11 @@ h2 {
 }
 
 // X 标志（内联 SVG，Font Awesome 5.13 没有 fa-x-twitter）：
-// 大小与其它品牌图标一致，跟随文字颜色（黑白）。
+// 与其它品牌图标同为 1em，跟随文字颜色（黑白）。
+// 之前写的是 1.15em，视觉上比其它图标略大，改回 1em。
 .home .home-profile .links a svg.icon-x {
-  width: 1.15em;
-  height: 1.15em;
+  width: 1em;
+  height: 1em;
   display: block;
   fill: currentColor;
 }
