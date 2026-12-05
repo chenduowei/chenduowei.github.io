@@ -82,22 +82,30 @@
 
     <!-- Live2D Widget（2026-12-04 改轻量）：版本钉死 0.9.2，不再用 @latest；
          浏览器空闲时才加载，不抢首屏；减弱动效时不自动加载，点按钮再显示；
-         小屏默认不加载，可点右下角按钮关闭并记住选择 -->
+         小屏默认不加载；右下角按钮在「隐藏看板娘 / 显示看板娘」之间切换，
+         点隐藏后随时可以再点显示重开（第七轮改：之前点隐藏会删掉按钮、再也打不开） -->
     <style>
         #live2d-toggle {
             position: fixed; right: 12px; bottom: 12px; z-index: 9999;
             font-size: 12px; padding: 4px 8px; border: 1px solid #ccc;
             border-radius: 12px; background: rgba(255,255,255,.85); cursor: pointer;
         }
+        /* 第七轮：看板娘隐藏后用 body class 兜底——即使脚本还在加载中、元素尚未出现，
+           出现后也会保持隐藏；点「显示看板娘」去掉 class 即重开 */
+        body.live2d-hidden #live2d-widget,
+        body.live2d-hidden #live2dcanvas { display: none !important; }
         @media (max-width: 768px) {
             #live2d-toggle { display: none; }
         }
     </style>
     <script>
         (function () {
-            if (localStorage.getItem('live2d-hidden') === '1') return;
-            if (window.innerWidth <= 768) return;
+            if (window.innerWidth <= 768) return; // 小屏不加载、不显示按钮（保持原样）
             var loaded = false;
+            var hiddenFlag = localStorage.getItem('live2d-hidden') === '1';
+            var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            // 初始是否显示：上次关掉、或减弱动效时都不自动显示
+            var shown = !hiddenFlag && !reduced;
             function loadLive2d() {
                 if (loaded) return;
                 loaded = true;
@@ -105,19 +113,26 @@
                 s.src = 'https://fastly.jsdelivr.net/gh/stevenjoezhang/live2d-widget@0.9.2/autoload.js';
                 document.body.appendChild(s);
             }
-            var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             var btn = document.createElement('button');
             btn.id = 'live2d-toggle';
-            btn.textContent = reduced ? '显示看板娘' : '隐藏看板娘';
+            btn.textContent = shown ? '隐藏看板娘' : '显示看板娘';
             btn.onclick = function () {
-                if (reduced && !loaded) { loadLive2d(); btn.textContent = '隐藏看板娘'; return; }
-                localStorage.setItem('live2d-hidden', '1');
-                var w = document.querySelector('#live2d-widget, #live2dcanvas');
-                if (w) w.style.display = 'none';
-                btn.remove();
+                if (shown) {
+                    shown = false;
+                    localStorage.setItem('live2d-hidden', '1');
+                    document.body.classList.add('live2d-hidden');
+                    btn.textContent = '显示看板娘';
+                } else {
+                    shown = true;
+                    localStorage.removeItem('live2d-hidden');
+                    document.body.classList.remove('live2d-hidden');
+                    if (!loaded) loadLive2d();
+                    btn.textContent = '隐藏看板娘';
+                }
             };
             document.body.appendChild(btn);
-            if (reduced) return;
+            if (hiddenFlag) document.body.classList.add('live2d-hidden');
+            if (!shown) return;
             // 空闲时再加载：首屏先行，看板娘随后到
             if ('requestIdleCallback' in window) {
                 requestIdleCallback(function () { setTimeout(loadLive2d, 500); }, { timeout: 3000 });

@@ -58,7 +58,7 @@
         </section>
         <section class="post-back-home">
             <a class="post-nav-btn" href="javascript:void(0);" onclick="if(window.history.length>1){window.history.back();}else{window.location.href='{{ .Site.Home.RelPermalink }}';}return false;">&larr; {{ T "back" }}</a>
-            <a class="post-nav-btn" href="{{ .Site.Home.RelPermalink }}">{{ T "home" }}</a>
+            <a class="post-nav-btn" href="{{ .Site.Home.RelPermalink }}"><svg class="post-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>{{ T "home" }}</a>
         </section>
     </div>
 
