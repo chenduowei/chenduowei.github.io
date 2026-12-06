@@ -207,6 +207,26 @@
         var row = e.target.closest ? e.target.closest('.pagefind-ui__result') : null;
         if (row && row.classList.contains('kb-active')) { row.classList.remove('kb-active'); idx = -1; }
       });
+      // 鼠标左键点结果行即跳转（2026-12-06 修搜索点击不跳转）：
+      // 左键点按是唯一会先经过 mousedown、让输入框失焦、再派发 click 的路径——
+      // 失焦会翻转 :focus-within 状态（搜索框 0.35s 收窄、目录淡回），click 可能在
+      // 状态变化中丢失；右键新标签与键盘回车（程序化 .click()）不走这条路，所以不受影响。
+      // 另外今天只有标题文字本身是链接，点摘要或行内空白处本来也不会跳转，本处理顺带
+      // 让整行都可点按（点中嵌套小标题链接时跳它自己的锚点）。只处理无修饰键的主键，
+      // 右键/中键/Cmd 或 Ctrl+点击一律放行，保持浏览器默认行为；触屏点按同样走 mousedown。
+      root.addEventListener('mousedown', function (e) {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var row = e.target.closest ? e.target.closest('.pagefind-ui__result') : null;
+        if (!row) return;
+        var a = e.target.closest ? e.target.closest('a') : null;
+        var href = (a && a.href) || (function () {
+          var t = row.querySelector('.pagefind-ui__result-title a');
+          return t && t.href;
+        })();
+        if (!href) return;
+        e.preventDefault();
+        window.location.href = href;
+      });
       // 空结果提示：只有“有提示语、无结果”时才出现一次
       var drawer = root.querySelector('.pagefind-ui__drawer');
       if (drawer && window.MutationObserver) {
